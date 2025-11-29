@@ -1,0 +1,54 @@
+{
+  "name": "tailscale",
+  "version": "0.0.1",
+  "description": "Embedded Tailscale for Node.js - Run a Tailscale node directly in your application",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build:native": "node-gyp rebuild",
+    "build:ts": "tsc",
+    "build": "npm run build:native && npm run build:ts",
+    "clean": "node-gyp clean && rm -rf dist",
+    "prepare": "npm run build",
+    "test": "node --test",
+    "example:echo": "ts-node examples/echo.ts"
+  },
+  "keywords": [
+    "tailscale",
+    "vpn",
+    "mesh",
+    "network",
+    "tsnet",
+    "wireguard"
+  ],
+  "author": "Tailscale Inc & AUTHORS",
+  "license": "BSD-3-Clause",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tailscale/libtailscale"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "os": [
+    "linux",
+    "darwin"
+  ],
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0",
+    "ts-node": "^10.0.0"
+  },
+  "dependencies": {
+    "bindings": "^1.5.0",
+    "node-addon-api": "^7.0.0"
+  },
+  "files": [
+    "dist",
+    "src",
+    "lib",
+    "binding.gyp",
+    "README.md"
+  ],
+  "gypfile": true
+}
